@@ -5,13 +5,22 @@ project(My3DViewer)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Пошук бібліотек (встановлені через vcpkg)
+# Пошук бібліотек
+find_package(OpenGL REQUIRED)
 find_package(glm CONFIG REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 
-# Додавання виконуваного файлу
-add_executable(My3DViewer main.cpp)
+# Виконуваний файл
+add_executable(My3DViewer
+    main.cpp
+    ViewerWindow.h
+    ViewerWindow.cpp
+    OpenglRenderSystem.h
+    OpenglRenderSystem.cpp
+    Vertex.h
+    GeometryPrimitives.h
+    GeometryPrimitives.cpp
+)
 
-# Підключення бібліотек
-# GLM - header-only, лінкувати не потрібно
-target_link_libraries(My3DViewer PRIVATE glfw)
+# glm - header-only, лінкувати не потрібно (але шляхи підключаємо)
+target_link_libraries(My3DViewer PRIVATE glfw OpenGL::GL glm::glm)
